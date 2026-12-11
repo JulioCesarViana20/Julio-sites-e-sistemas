@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Júlio, sites e sistemas</title>
+<meta name="claude:search" content="Página de serviços de um programador que faz sites e sistemas de gestão para pequenas empresas. Mostra combos com preços, trabalhos de portfólio, como funciona e um botão para chamar no WhatsApp. Visual de cartaz azul-escuro com destaque magenta, desenho de celular e notebook com um site e um painel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business: confident, local, easy to trust
+   IDEA the printed service sheet a shop keeps on the counter, with clear combos and prices
+   PICTURE a phone showing a small shop's site with its WhatsApp button, in front of a laptop showing a sales and stock panel
+   COLOUR oxford blue band, white panels, magenta for prices and the main call, WhatsApp green on buttons
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT laptop: title and buttons left, drawing right in the blue band; phone: title, drawing, buttons, then combos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#eef1fa);--soft:light-dark(#4a5476,#b6bfdc);--band:#0b1f4b;--panel:light-dark(#f1f3fa,#0f1d45);--line:light-dark(#dde2ef,#1f2f63);--mag:#e0115f;--magink:light-dark(#c20d51,#ff5c95);--wa:#128c4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.draft{background:var(--mag);color:#fff;font-size:14px;padding:9px max(5vw,16px);text-align:center}
+.top{background:var(--band);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+.logo{font:800 18px "Red Hat Display",sans-serif;text-decoration:none;white-space:nowrap}
+.logo span{color:#ff7aa8}
+.nav{display:flex;gap:18px;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 20px;min-height:46px;white-space:nowrap;border:0;font-size:16px}
+.wa:hover{filter:brightness(1.1)}
+.wa:focus-visible,.ghost:focus-visible,.nav a:focus-visible{outline:3px solid #ff7aa8;outline-offset:3px}
+.wa svg{width:20px;height:20px;flex:none}
+.wa.sm{padding:9px 14px;min-height:40px;font-size:15px}
+.hero{background:var(--band);color:#fff}
+.heroin{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800}
+.hero .lead{font-size:18px;color:#cfd7f2;margin-top:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ghost{display:inline-flex;align-items:center;min-height:46px;padding:12px 20px;border-radius:999px;border:1.5px solid #8fa0d6;color:#fff;text-decoration:none;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:#cfd7f2}
+.facts b{color:#fff}
+.art{position:relative;aspect-ratio:10/8}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.what{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.what p{color:var(--soft);margin-top:8px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--band);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.sec-head p{color:var(--soft);max-width:36em}
+.combo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.combo.hi{background:var(--band);color:#fff;border-color:var(--band)}
+.combo.hi .for,.combo.hi li{color:#d6ddf4}
+.tag{align-self:start;font-size:13px;font-weight:700;background:var(--mag);color:#fff;border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.for{color:var(--soft);margin-top:6px;font-size:15px}
+.price{font:800 clamp(34px,4vw,42px)/1 "Red Hat Display",sans-serif;color:var(--magink);margin-top:18px;white-space:nowrap}
+.combo.hi .price{color:#ff7aa8}
+.price small{font-size:15px;font-weight:500;color:inherit;opacity:.8}
+.sug{font-size:13px;margin-top:6px;opacity:.75}
+.combo ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px}
+.combo li{padding-left:26px;position:relative;color:var(--soft);font-size:15.5px}
+.combo li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--magink);border-bottom:2.5px solid var(--magink);transform:rotate(-45deg)}
+.combo.hi li::before{border-color:#ff7aa8}
+.combo .wa{margin-top:auto;justify-content:center}
+.extra{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;border:1.5px dashed var(--line);border-radius:16px;padding:18px 22px}
+.extra b{font-family:"Red Hat Display",sans-serif;font-size:18px}
+.extra .p{font:800 24px "Red Hat Display",sans-serif;color:var(--magink);white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:28px}
+.case{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.shot{background:var(--panel);aspect-ratio:16/8;position:relative;border-bottom:1px solid var(--line)}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.case .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case .body p{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.link{font-weight:700;color:var(--magink);text-decoration:none;margin-top:auto}
+.link:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{border-top:3px solid var(--band);padding-top:16px}
+:root[data-theme=dark] .step{border-color:#3d58a8}
+.step p{color:var(--soft);margin-top:6px}
+.num{font:800 34px/1 "Red Hat Display",sans-serif;color:var(--magink);margin-bottom:8px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px;margin-top:24px}
+.faq div{border-bottom:1px solid var(--line);padding-bottom:14px}
+.faq p{color:var(--soft);margin-top:6px}
+.close{background:var(--band);color:#fff}
+.closein{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.close p{color:#cfd7f2;margin-top:10px}
+.foot{background:#06122e;color:#b6bfdc;font-size:14.5px;padding:22px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.foot a{color:#fff}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.heroin{grid-template-columns:minmax(0,1fr)}.art{order:2;max-width:520px;width:100%;margin:0 auto}.hero .txt{display:contents}.hero .t1{order:1}.hero .t2{order:3}.nav{display:none}.work,.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}.top .wa.sm span{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#inicio">Júlio<span>.</span> sites e sistemas</a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#servicos">Serviços</a><a href="#combos">Combos</a><a href="#trabalhos">Trabalhos</a><a href="#como">Como funciona</a>
+  </nav>
+  <a class="wa sm js-wa" href="#" data-msg="Oi Júlio! Vi sua página e quero saber mais."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+</svg>
+
+<section class="hero band" id="inicio">
+  <div class="wrap heroin">
+    <div class="txt">
+      <div class="t1">
+        <h1>Site e sistema para o seu negócio, feitos aqui em Goiânia</h1>
+        <p class="lead">Sou o Júlio, programador. Faço o site que coloca sua empresa no Google e no WhatsApp, e o sistema que organiza vendas, estoque e contas sem planilha.</p>
+      </div>
+      <div class="t2">
+        <div class="btns">
+          <a class="wa js-wa pulse" href="#" data-msg="Oi Júlio! Vi sua página e quero saber quanto fica um site para o meu negócio."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+          <a class="ghost" href="#combos">Ver combos e preços</a>
+        </div>
+        <div class="facts"><span><b>Atendo</b> Goiânia e região</span><span><b>Conversa</b> sem compromisso</span><span><b>Sistema</b> próprio em produção</span></div>
+      </div>
+    </div>
+    <div class="art" aria-label="Desenho de um celular com o site de uma loja na frente de um notebook com um painel de vendas" role="img">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a86"/><stop offset="1" stop-color="#12296a"/></linearGradient>
+          <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf8"/></linearGradient>
+        </defs>
+        <ellipse cx="250" cy="372" rx="230" ry="16" fill="#061536" opacity=".7"/>
+        <!-- laptop -->
+        <rect x="70" y="58" width="380" height="250" rx="16" fill="#26386e"/>
+        <rect x="84" y="72" width="352" height="222" rx="8" fill="url(#scr)"/>
+        <path d="M40 318 h440 l-24 34 h-392z" fill="#32467f"/>
+        <rect x="40" y="312" width="440" height="10" rx="5" fill="#4a5f9e"/>
+        <rect x="220" y="314" width="80" height="5" rx="2.5" fill="#26386e"/>
+        <!-- dashboard -->
+        <rect x="98" y="86" width="64" height="194" rx="6" fill="#0f2258"/>
+        <g fill="#3d58a8"><rect x="108" y="100" width="44" height="7" rx="3.5"/><rect x="108" y="118" width="36" height="7" rx="3.5"/><rect x="108" y="136" width="40" height="7" rx="3.5"/><rect x="108" y="154" width="30" height="7" rx="3.5"/></g>
+        <rect x="108" y="100" width="44" height="7" rx="3.5" fill="#ff7aa8"/>
+        <g>
+          <rect x="174" y="86" width="80" height="48" rx="6" fill="#20408f"/><rect x="184" y="96" width="34" height="6" rx="3" fill="#7f93cf"/><rect x="184" y="110" width="52" height="12" rx="4" fill="#fff"/>
+          <rect x="262" y="86" width="80" height="48" rx="6" fill="#20408f"/><rect x="272" y="96" width="30" height="6" rx="3" fill="#7f93cf"/><rect x="272" y="110" width="44" height="12" rx="4" fill="#fff"/>
+          <rect x="350" y="86" width="72" height="48" rx="6" fill="#20408f"/><rect x="360" y="96" width="26" height="6" rx="3" fill="#7f93cf"/><rect x="360" y="110" width="40" height="12" rx="4" fill="#ff7aa8"/>
+        </g>
+        <rect x="174" y="144" width="248" height="136" rx="6" fill="#20408f"/>
+        <g id="bars"></g>
+        <!-- phone -->
+        <g transform="rotate(-6 150 250)">
+          <rect x="18" y="128" width="152" height="262" rx="24" fill="#071233"/>
+          <rect x="26" y="136" width="136" height="246" rx="18" fill="url(#ph)"/>
+          <rect x="72" y="142" width="44" height="8" rx="4" fill="#071233"/>
+          <rect x="26" y="156" width="136" height="70" fill="#0b1f4b"/>
+          <rect x="38" y="170" width="70" height="9" rx="4.5" fill="#fff"/>
+          <rect x="38" y="186" width="94" height="6" rx="3" fill="#8fa0d6"/>
+          <rect x="38" y="198" width="80" height="6" rx="3" fill="#8fa0d6"/>
+          <rect x="38" y="238" width="54" height="46" rx="8" fill="#dfe4f3"/>
+          <rect x="98" y="238" width="54" height="46" rx="8" fill="#dfe4f3"/>
+          <circle cx="65" cy="256" r="10" fill="#e0115f" opacity=".85"/>
+          <rect x="112" y="250" width="26" height="22" rx="4" fill="#7f93cf"/>
+          <rect x="38" y="294" width="114" height="6" rx="3" fill="#c3cbe5"/>
+          <rect x="38" y="306" width="90" height="6" rx="3" fill="#c3cbe5"/>
+          <rect x="38" y="328" width="114" height="34" rx="17" fill="#128c4a"/>
+          <circle cx="58" cy="345" r="8" fill="#fff"/>
+          <rect x="72" y="341" width="66" height="8" rx="4" fill="#fff"/>
+        </g>
+        <!-- pin -->
+        <g transform="translate(430 40)">
+          <path d="M0 0c-16 0-28 12-28 27 0 20 28 47 28 47s28-27 28-47C28 12 16 0 0 0z" fill="#e0115f"/>
+          <circle cx="0" cy="27" r="10" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicos">
+  <div class="wrap">
+    <h2>O que eu faço para pequenas empresas</h2>
+    <div class="grid3">
+      <div class="what"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Site profissional</h3><p>Uma página bonita que funciona no celular, mostra seus serviços, horário e endereço, e leva o cliente direto para o seu WhatsApp.</p></div>
+      <div class="what"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><h3>Aparecer no Google</h3><p>Site configurado para ser encontrado na busca e no Google Maps, para quem procura o que você vende no seu bairro.</p></div>
+      <div class="what"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Sistema de gestão</h3><p>Vendas, estoque, contas a pagar e a receber num só lugar, pelo navegador. Feito por mim, sem instalar nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="combos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Combos</h2>
+      <p>Preço fechado, sem surpresa. O domínio (endereço .com.br) fica no seu nome e você paga direto ao Registro.br.</p>
+    </div>
+    <div class="grid3" id="combo-list"></div>
+    <div class="extra">
+      <div><b>Manutenção mensal</b><p class="for" style="margin:2px 0 0">Hospedagem cuidada, pequenas mudanças de texto e foto, e eu de olho se algo sair do ar.</p></div>
+      <div class="p">R$ 60<small style="font-size:15px;font-weight:500">/mês</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trabalhos" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Trabalhos</h2>
+    <div class="work">
+      <article class="case">
+        <div class="shot"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="200" fill="#0b1f4b"/>
+          <rect x="40" y="30" width="320" height="190" rx="12" fill="#13296a"/>
+          <rect x="56" y="46" width="60" height="150" rx="6" fill="#0f2258"/>
+          <g fill="#3d58a8"><rect x="66" y="58" width="40" height="6" rx="3"/><rect x="66" y="74" width="32" height="6" rx="3"/><rect x="66" y="90" width="36" height="6" rx="3"/></g>
+          <rect x="128" y="46" width="68" height="40" rx="6" fill="#20408f"/><rect x="204" y="46" width="68" height="40" rx="6" fill="#20408f"/><rect x="280" y="46" width="64" height="40" rx="6" fill="#20408f"/>
+          <rect x="138" y="64" width="40" height="10" rx="4" fill="#fff"/><rect x="214" y="64" width="36" height="10" rx="4" fill="#fff"/><rect x="290" y="64" width="34" height="10" rx="4" fill="#ff7aa8"/>
+          <rect x="128" y="96" width="216" height="104" rx="6" fill="#20408f"/>
+          <path d="M140 180 L176 160 L212 168 L248 140 L284 146 L330 112" fill="none" stroke="#ff7aa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="body">
+          <h3>Fix Flow, sistema de gestão</h3>
+          <p>Sistema que eu criei e mantenho, já em produção. Liga vendas, estoque, clientes e financeiro: uma venda confirmada já dá baixa no estoque e lança a conta a receber.</p>
+          <div class="chips"><span>Cadastro por voz</span><span>Portal do cliente</span><span>Alertas de estoque baixo</span><span>Relatórios</span></div>
+          <a class="link" href="https://fixflow.app.br" target="_blank" rel="noopener">Ver o Fix Flow ↗</a>
+        </div>
+      </article>
+      <article class="case">
+        <div class="shot"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="200" fill="#e9edf8"/>
+          <rect x="40" y="30" width="320" height="190" rx="12" fill="#fff"/>
+          <rect x="40" y="30" width="320" height="76" rx="12" fill="#0b1f4b"/>
+          <rect x="40" y="94" width="320" height="12" fill="#0b1f4b"/>
+          <rect x="60" y="50" width="120" height="12" rx="6" fill="#fff"/><rect x="60" y="72" width="170" height="7" rx="3.5" fill="#8fa0d6"/>
+          <rect x="280" y="54" width="60" height="24" rx="12" fill="#e0115f"/>
+          <g fill="#dfe4f3"><rect x="60" y="122" width="88" height="80" rx="8"/><rect x="156" y="122" width="88" height="80" rx="8"/><rect x="252" y="122" width="88" height="80" rx="8"/></g>
+          <g fill="#0b1f4b"><circle cx="104" cy="150" r="13"/><circle cx="200" cy="150" r="13"/><circle cx="296" cy="150" r="13"/></g>
+          <g fill="#c3cbe5"><rect x="72" y="176" width="64" height="6" rx="3"/><rect x="168" y="176" width="64" height="6" rx="3"/><rect x="264" y="176" width="64" height="6" rx="3"/></g>
+        </svg></div>
+        <div class="body">
+          <h3>Inglês Sem Fronteiras, escola de inglês</h3>
+          <p>Site novo da escola de inglês em Goiânia: apresenta os cursos e o método, recebe pré-matrículas e tem uma área do aluno com acesso por senha.</p>
+          <div class="chips"><span>Site institucional</span><span>Área do aluno</span><span>Pré-matrícula</span><span>Teste de nível</span></div>
+          <a class="link" href="https://ingles-sem-fronteiras.vercel.app/" target="_blank" rel="noopener">Ver o site ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>A gente conversa</h3><p>Pelo WhatsApp ou pessoalmente. Você me conta como os clientes chegam hoje.</p></div>
+      <div class="step"><div class="num">2</div><h3>Te mostro a proposta</h3><p>O combo que faz sentido, o preço fechado e o prazo de entrega.</p></div>
+      <div class="step"><div class="num">3</div><h3>Eu construo</h3><p>Você vê o site pronto antes de ir ao ar e pede os ajustes.</p></div>
+      <div class="step"><div class="num">4</div><h3>Vai ao ar</h3><p>Seu site no seu endereço, e eu te explico como acompanhar tudo.</p></div>
+    </div>
+    <div class="faq">
+      <div><h3>Preciso entender de tecnologia?</h3><p>Não. Eu cuido da parte técnica e te entrego tudo funcionando.</p></div>
+      <div><h3>Já tenho Instagram. Por que ter site?</h3><p>Quem procura no Google encontra o site, não o Instagram. E o site passa mais confiança para quem ainda não te conhece.</p></div>
+      <div><h3>O site fica meu?</h3><p>Sim. O domínio fica registrado no seu nome.</p></div>
+      <div><h3>Dá para começar só com o site?</h3><p>Dá. O sistema de gestão pode entrar depois, quando fizer sentido para você.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close band">
+  <div class="wrap closein">
+    <div><h2>Vamos colocar seu negócio na internet?</h2><p>Me chama e me conta o que você faz. Em poucos minutos eu te digo qual combo serve.</p></div>
+    <a class="wa js-wa" href="#" data-msg="Oi Júlio! Quero colocar meu negócio na internet."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Júlio César Viana · Goiânia, GO · WhatsApp <span id="wa-num"></span></span>
+    <span><a href="https://juliocesarvianaportifolio.me" target="_blank" rel="noopener">Portfólio</a> · <a href="https://github.com/JulioCesarViana20" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const WA = "5562998579540";
+const WA_SHOW = "(62) 99857-9540";
+const combos = [
+  {name:"Vitrine", tag:"", price:"450", for:"Para quem ainda não tem site e quer ser encontrado.", items:["Site de uma página, feito para celular","Botão de WhatsApp e mapa do endereço","Serviços, fotos, horário e redes sociais","Cadastro no Google Maps"], msg:"Oi Júlio! Tenho interesse no combo Vitrine."},
+  {name:"Completo", tag:"Mais pedido", price:"950", for:"Para quem quer passar mais confiança e vender mais.", items:["Tudo do Vitrine","Até 5 páginas: início, serviços, sobre, galeria, contato","Formulário de orçamento","Configurado para aparecer no Google"], msg:"Oi Júlio! Tenho interesse no combo Completo.", hi:true},
+  {name:"Loja organizada", tag:"", price:"1.300", for:"Para quem também quer sair da planilha e do caderno.", items:["Tudo do Completo","Fix Flow configurado com seu estoque e seus produtos","Treinamento da equipe","1º mês do plano Pro do Fix Flow grátis"], msg:"Oi Júlio! Tenho interesse no combo Loja organizada."}
+];
+const link = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
+document.getElementById("combo-list").innerHTML = combos.map(c =>
+  '<div class="combo' + (c.hi ? ' hi' : '') + '">' +
+  (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') +
+  '<h3>' + c.name + '</h3><p class="for">' + c.for + '</p>' +
+  '<div class="price">R$ ' + c.price + ' <small>pagamento único</small></div>' +
+  '<ul>' + c.items.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+  '<a class="wa js-wa" href="#" data-msg="' + c.msg + '">' + waIcon + 'Quero esse</a></div>'
+).join('');
+for (const a of document.querySelectorAll(".js-wa")) {
+  a.href = link(a.dataset.msg || "Oi Júlio!");
+  a.target = "_blank"; a.rel = "noopener";
+}
+document.getElementById("wa-num").textContent = WA_SHOW;
+const bars = [38, 52, 44, 70, 58, 84, 96];
+const g = document.getElementById("bars");
+g.innerHTML = bars.map((v, i) => {
+  const w = 22, gap = 10, x = 190 + i * (w + gap), h = v * 1.1, y = 268 - h;
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + (i === bars.length - 1 ? '#ff7aa8' : '#5a73c0') + '"/>';
+}).join('');
+}
+</script>
+</body>
+</html>
